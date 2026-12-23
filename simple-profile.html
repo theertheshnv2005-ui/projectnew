@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Profile Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .profile-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; padding: 30px; color: white; margin: 20px 0; }
+        .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .label { font-weight: bold; }
+        h1 { color: #333; }
+        .status { padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Profile Test Page</h1>
+    
+    <div id="status"></div>
+    
+    <div class="profile-card">
+        <h2 style="margin-top: 0;">User Profile</h2>
+        <div id="profileContent">
+            <p>Loading...</p>
+        </div>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <button onclick="loadFromStorage()" style="padding: 10px 20px; margin-right: 10px;">Load from LocalStorage</button>
+        <button onclick="clearStorage()" style="padding: 10px 20px;">Clear & Go to Login</button>
+    </div>
+
+    <script>
+        function showStatus(msg, isError) {
+            const status = document.getElementById('status');
+            status.className = 'status ' + (isError ? 'error' : 'success');
+            status.textContent = msg;
+        }
+
+        function loadFromStorage() {
+            const rawData = localStorage.getItem('placementUser');
+            const content = document.getElementById('profileContent');
+            
+            if (!rawData) {
+                showStatus('No data in localStorage!', true);
+                content.innerHTML = '<p>No user data found. Please log in first.</p>';
+                return;
+            }
+            
+            try {
+                const user = JSON.parse(rawData);
+                showStatus('Data loaded successfully', false);
+                
+                content.innerHTML = `
+                    <div class="info-row">
+                        <span class="label">First Name:</span>
+                        <span>${user.firstName || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Last Name:</span>
+                        <span>${user.lastName || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Full Name:</span>
+                        <span>${user.firstName && user.lastName ? user.firstName + ' ' + user.lastName : 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span>${user.email || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Course:</span>
+                        <span>${user.course || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Section:</span>
+                        <span>${user.section || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">College:</span>
+                        <span>${user.college || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Grad Year:</span>
+                        <span>${user.gradYear || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Member Since:</span>
+                        <span>${user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}</span>
+                    </div>
+                    <div style="margin-top: 20px; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 5px;">
+                        <small>Raw Data:</small>
+                        <pre style="margin: 5px 0; font-size: 10px; overflow-x: auto;">${JSON.stringify(user, null, 2)}</pre>
+                    </div>
+                `;
+            } catch (e) {
+                showStatus('Error parsing data: ' + e.message, true);
+                content.innerHTML = '<p>Error loading data</p>';
+            }
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('placementUser');
+            window.location.href = 'login.html';
+        }
+
+        // Auto-load on page load
+        loadFromStorage();
+    </script>
+</body>
+</html>

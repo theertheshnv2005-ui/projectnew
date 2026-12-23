@@ -1,0 +1,17 @@
+{
+  "users": [
+    {
+      "firstName": "Sujay",
+      "lastName": "RRGL",
+      "course": "BBA",
+      "section": "B",
+      "college": "Vivekananda College of Arts, Commerce and Science, Puttur",
+      "gradYear": "II",
+      "email": "sujayrrgl@gmail.com",
+      "password": "$2a$10$0jurqC22lp4exZBRaT0/ne1bsUcYuM0.wpLawihCh.Kbb1jZabCsC",
+      "createdAt": "2026-04-07T18:36:39.627Z",
+      "_id": "1775587004696"
+    }
+  ],
+  "lastSaved": "2026-04-07T18:36:44.702Z"
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .section { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .error { color: red; }
+        .success { color: green; }
+        pre { background: #333; color: #fff; padding: 10px; overflow-x: auto; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Profile Data Diagnostic</h1>
+    
+    <div class="section">
+        <h2>1. LocalStorage Data</h2>
+        <button onclick="checkLocalStorage()">Check LocalStorage</button>
+        <div id="localStorageResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. Backend User Data</h2>
+        <input type="email" id="testEmail" placeholder="Enter your email">
+        <button onclick="checkBackend()">Fetch from Backend</button>
+        <div id="backendResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. Direct Profile Page Link</h2>
+        <a href="dashboard_simplified.html"><button>Go to Dashboard</button></a>
+    </div>
+
+    <script>
+        function checkLocalStorage() {
+            const data = localStorage.getItem('placementUser');
+            const div = document.getElementById('localStorageResult');
+            
+            if (!data) {
+                div.innerHTML = '<p class="error">No data in localStorage!</p>';
+                return;
+            }
+            
+            try {
+                const user = JSON.parse(data);
+                div.innerHTML = `
+                    <p class="success">Data found in localStorage:</p>
+                    <pre>${JSON.stringify(user, null, 2)}</pre>
+                    <p>Fields present: ${Object.keys(user).join(', ')}</p>
+                    ${!user.firstName ? '<p class="error">WARNING: firstName is missing!</p>' : ''}
+                    ${!user.lastName ? '<p class="error">WARNING: lastName is missing!</p>' : ''}
+                    ${!user.course ? '<p class="error">WARNING: course is missing!</p>' : ''}
+                `;
+            } catch (e) {
+                div.innerHTML = `<p class="error">Error parsing data: ${e.message}</p>`;
+            }
+        }
+
+        async function checkBackend() {
+            const email = document.getElementById('testEmail').value;
+            const div = document.getElementById('backendResult');
+            
+            if (!email) {
+                div.innerHTML = '<p class="error">Please enter an email</p>';
+                return;
+            }
+            
+            div.innerHTML = '<p>Loading...</p>';
+            
+            try {
+                const response = await fetch(`http://localhost:3005/api/user/${email}`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    div.innerHTML = `
+                        <p class="success">User found in backend:</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    
+                    // Also update localStorage
+                    localStorage.setItem('placementUser', JSON.stringify(data));
+                    div.innerHTML += '<p class="success">Data saved to localStorage!</p>';
+                } else {
+                    div.innerHTML = `<p class="error">Error: ${data.message}</p>`;
+                }
+            } catch (e) {
+                div.innerHTML = `<p class="error">Connection error: ${e.message}</p>`;
+            }
+        }
+
+        // Check localStorage on page load
+        checkLocalStorage();
+    </script>
+</body>
+</html>

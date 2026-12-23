@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor Sign Up - PlacementPrep</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .custom-dropdown-group {
+            position: relative;
+            min-width: 0;
+        }
+
+        .custom-dropdown-display {
+            width: 100%;
+            min-width: 0;
+            height: 3.5rem;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 0 1.25rem;
+            color: #f8fafc;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 5;
+        }
+
+        .custom-dropdown-display:focus {
+            outline: none;
+            border-color: #818cf8;
+        }
+
+        .custom-dropdown-display:focus~.input-glow,
+        .custom-dropdown-group.active .input-glow {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .custom-label {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 1rem;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .custom-dropdown-display:focus .custom-label,
+        .custom-dropdown-group.active .custom-label,
+        .selected-text:not(:empty)~.custom-label {
+            top: 0.7rem;
+            font-size: 0.75rem;
+            color: #818cf8;
+        }
+
+        .selected-text {
+            display: block;
+            margin-top: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 70%;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .custom-dropdown-group.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .custom-dropdown-options {
+            position: absolute;
+            top: calc(100% + 5px);
+            left: 0;
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .custom-dropdown-group.active .custom-dropdown-options {
+            display: block;
+        }
+
+        .custom-dropdown-options li {
+            padding: 0.75rem 1.25rem;
+            color: #f8fafc;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .custom-dropdown-options li:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+        }
+
+        .custom-dropdown-options::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-dropdown-options::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .custom-dropdown-options::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 8px;
+        }
+
+        input#lname:not(:focus):placeholder-shown~label {
+            top: 50% !important;
+            font-size: 1rem !important;
+            color: #64748b !important;
+        }
+    </style>
+</head>
+
+<body class="ultra-auth-page">
+
+    <!-- Abstract Animated Background -->
+    <div class="ultra-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <a href="index.html" class="ultra-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Return
+    </a>
+
+    <div class="ultra-container">
+        <div class="ultra-card">
+
+            <div class="ultra-card-left">
+                <div class="ultra-brand">
+                    <a href="index.html" class="logo">Placement<span class="gradient-text">Prep</span></a>
+                </div>
+                <h1 class="ultra-title">Empower Your<br><span class="gradient-text">Students.</span></h1>
+                <p class="ultra-subtitle">Join as a Professor to monitor progress, guide preparation, and manage resources efficiently.</p>
+            </div>
+
+            <div class="ultra-card-right">
+                <div class="ultra-form-header">
+                    <h2>Professor Registration</h2>
+                    <p>Create your faculty account today.</p>
+                </div>
+
+                <form class="ultra-form" id="registerForm">
+                    <div class="input-grid">
+                        <div class="ultra-input-group">
+                            <input type="text" id="fname" required>
+                            <label for="fname">First Name</label>
+                            <div class="input-glow"></div>
+                        </div>
+                        <div class="ultra-input-group">
+                            <input type="text" id="lname" placeholder=" ">
+                            <label for="lname">Last Name</label>
+                            <div class="input-glow"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="ultra-input-group sel-group">
+                            <select id="department" required>
+                                <option value="" disabled selected></option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Business Administration">Business Administration</option>
+                                <option value="Science">Science</option>
+                                <option value="Arts">Arts</option>
+                            </select>
+                            <label for="department">Department</label>
+                            <div class="input-glow"></div>
+                        </div>
+                        <div class="ultra-input-group sel-group">
+                            <select id="designation" required>
+                                <option value="" disabled selected></option>
+                                <option value="Professor">Professor</option>
+                                <option value="Associate Professor">Associate Professor</option>
+                                <option value="Assistant Professor">Assistant Professor</option>
+                                <option value="Lecturer">Lecturer</option>
+                                <option value="HOD">HOD</option>
+                            </select>
+                            <label for="designation">Designation</label>
+                            <div class="input-glow"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="ultra-input-group">
+                            <input type="text" id="empid">
+                            <label for="empid">Employee ID</label>
+                            <div class="input-glow"></div>
+                        </div>
+
+                        <div class="ultra-input-group custom-dropdown-group" id="collegeGroup">
+                            <input type="hidden" id="college" required>
+                            <div class="custom-dropdown-display" tabindex="0" id="collegeDisplay">
+                                <span class="selected-text"></span>
+                                <label class="custom-label">College/University</label>
+                                <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                                <div class="input-glow"></div>
+                            </div>
+                            <ul class="custom-dropdown-options" id="collegeOptions">
+                                <li data-value="Vivekananda College of Arts, Commerce and Science, Puttur">Vivekananda
+                                    College of Arts, Commerce and Science, Puttur</li>
+                                <li data-value="St. Aloysius College, Mangaluru">St. Aloysius College, Mangaluru</li>
+                                <li data-value="St. Agnes College, Mangaluru">St. Agnes College, Mangaluru</li>
+                                <li data-value="University College, Mangaluru">University College, Mangaluru</li>
+                                <li data-value="Canara College, Mangaluru">Canara College, Mangaluru</li>
+                                <li data-value="SDM College, Ujire">SDM College, Ujire</li>
+                                <li data-value="Besant Women's College, Mangaluru">Besant Women's College, Mangaluru
+                                </li>
+                                <li data-value="Govinda Dasa College, Surathkal">Govinda Dasa College, Surathkal</li>
+                                <li data-value="SVS College, Bantwal">SVS College, Bantwal</li>
+                                <li data-value="Bhuvanendra College, Karkala">Bhuvanendra College, Karkala</li>
+                                <li data-value="Pompei College, Aikala">Pompei College, Aikala</li>
+                                <li data-value="Milagres College, Kallianpur">Milagres College, Kallianpur</li>
+                                <li data-value="MGM College, Udupi">MGM College, Udupi</li>
+                                <li data-value="Crossland College, Brahmavar">Crossland College, Brahmavar</li>
+                                <li data-value="Bhandarkars' Arts & Science College, Kundapura">Bhandarkars' Arts &
+                                    Science College, Kundapura</li>
+                                <li data-value="St. Philomena College, Puttur">St. Philomena College, Puttur</li>
+                                <li data-value="Nehru Memorial College, Sullia">Nehru Memorial College, Sullia</li>
+                                <li data-value="Srinivas College, Mangaluru">Srinivas College, Mangaluru</li>
+                                <li data-value="Alva's College, Moodbidri">Alva's College, Moodbidri</li>
+                                <li data-value="Sri Mahaveera College, Moodbidri">Sri Mahaveera College, Moodbidri</li>
+                                <li data-value="Sri Gokarnanatheshwara College, Mangaluru">Sri Gokarnanatheshwara
+                                    College, Mangaluru</li>
+                                <li data-value="GFGC, Mangaluru (Car Street)">GFGC, Mangaluru (Car Street)</li>
+                                <li data-value="GFGC, Kavoor">GFGC, Kavoor</li>
+                                <li data-value="GFGC, Haleyangadi">GFGC, Haleyangadi</li>
+                                <li data-value="GFGC, Bantwal">GFGC, Bantwal</li>
+                                <li data-value="GFGC, Belthangady">GFGC, Belthangady</li>
+                                <li data-value="GFGC, Uppinangady">GFGC, Uppinangady</li>
+                                <li data-value="GFGC, Sullia">GFGC, Sullia</li>
+                                <li data-value="GFGC, Vittal">GFGC, Vittal</li>
+                                <li data-value="Other / Not Listed">Other / Not Listed</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="ultra-input-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Email Address</label>
+                        <div class="input-glow"></div>
+                    </div>
+
+                    <div class="ultra-input-group">
+                        <input type="password" id="pass" required>
+                        <label for="pass">Password</label>
+                        <div class="input-glow"></div>
+                    </div>
+
+                    <button type="submit" class="ultra-btn">
+                        <span>Create Faculty Account</span>
+                        <div class="btn-flare"></div>
+                    </button>
+                </form>
+
+                <p class="ultra-footer-text">
+                    Already registered? <a href="professor-login.html">Sign in now</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const collegeGroup = document.getElementById('collegeGroup');
+        const collegeDisplay = document.getElementById('collegeDisplay');
+        const collegeOptions = document.getElementById('collegeOptions');
+        const hiddenInput = document.getElementById('college');
+        const selectedText = collegeDisplay.querySelector('.selected-text');
+
+        collegeDisplay.addEventListener('click', () => {
+            collegeGroup.classList.toggle('active');
+        });
+
+        const options = collegeOptions.querySelectorAll('li');
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                hiddenInput.value = option.dataset.value;
+                selectedText.innerText = option.dataset.value;
+                collegeGroup.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!collegeGroup.contains(e.target)) {
+                collegeGroup.classList.remove('active');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const firstName = document.getElementById('fname').value;
+            const lastName = document.getElementById('lname').value;
+            const department = document.getElementById('department').value;
+            const designation = document.getElementById('designation').value;
+            const empId = document.getElementById('empid').value;
+            const email = document.getElementById('email').value;
+            const college = document.getElementById('college').value;
+            const password = document.getElementById('pass').value;
+
+            const btn = document.querySelector('.ultra-btn span');
+            const originalText = btn.innerText;
+            btn.innerText = 'Creating Account...';
+
+            try {
+                const response = await fetch('http://localhost:3005/api/professor/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ firstName, lastName, department, designation, empId, email, college, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Success: ' + data.message);
+                    window.location.href = 'professor-login.html';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Failed. Ensure the Node.js backend server and MongoDB are currently running!');
+            } finally {
+                btn.innerText = originalText;
+            }
+        });
+    </script>
+</body>
+
+</html>

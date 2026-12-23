@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor Sign In - PlacementPrep</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="ultra-auth-page">
+
+    <!-- Abstract Animated Background -->
+    <div class="ultra-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <a href="index.html" class="ultra-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Return
+    </a>
+
+    <div class="ultra-container">
+        <div class="ultra-card">
+
+            <div class="ultra-card-left">
+                <div class="ultra-brand">
+                    <a href="index.html" class="logo">Placement<span class="gradient-text">Prep</span></a>
+                </div>
+                <h1 class="ultra-title">Professor<br><span class="gradient-text">Portal.</span></h1>
+                <p class="ultra-subtitle">Sign in to manage student progress and access the faculty dashboard.</p>
+
+            </div>
+
+            <div class="ultra-card-right">
+                <div class="ultra-form-header">
+                    <h2>Faculty Sign In</h2>
+                    <p>Enter your email and password to access your dashboard.</p>
+                </div>
+
+                <form class="ultra-form" id="loginForm">
+                    <div class="ultra-input-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Email Address</label>
+                        <div class="input-glow"></div>
+                    </div>
+
+                    <div class="ultra-input-group">
+                        <input type="password" id="pass" required>
+                        <label for="pass">Password</label>
+                        <div class="input-glow"></div>
+                    </div>
+
+                    <button type="submit" class="ultra-btn">
+                        <span>Sign In to Faculty Portal</span>
+                        <div class="btn-flare"></div>
+                    </button>
+                </form>
+
+                <p class="ultra-footer-text">
+                    Don't have an account? <a href="professor-register.html">Create one today</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('pass').value;
+
+            const btn = document.querySelector('.ultra-btn span');
+            const originalText = btn.innerText;
+            btn.innerText = 'Signing In...';
+
+            try {
+                const response = await fetch('http://localhost:3005/api/professor/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    console.log('Login response:', data);
+                    console.log('User data:', data.user);
+                    console.log('Room code:', data.user ? data.user.roomCode : 'N/A');
+                    if (data.user) localStorage.setItem('placementProfessor', JSON.stringify(data.user));
+                    alert('Success: ' + data.message + (data.user.roomCode ? '\nRoom Code: ' + data.user.roomCode : ''));
+                    window.location.href = 'professor-dashboard.html';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Failed. Ensure the Node.js backend server is running!');
+            } finally {
+                btn.innerText = originalText;
+            }
+        });
+    </script>
+</body>
+
+</html>
